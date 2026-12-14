@@ -8,6 +8,16 @@ This is a personal repository. The install script is only intended to work on ba
 
 The focus is to keep track of all needed packages. The install script isn't tested on a new system!
 
+## Usage
+
+```
+git clone https://github.com/nicolasbach/linux-config.git ~/.local/share/linux-config
+cd ~/.local/share/linux-config
+./install_script.sh
+```
+
+Run it as your normal user, not as root. Configs are symlinked from the repository into `~/.config`, so keep the repository where you cloned it.
+
 # Dotfiles
  
 Trying to keep track of all dotfiles to have a fast rollout if necessary
