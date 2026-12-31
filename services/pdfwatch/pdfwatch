@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+DIR="$HOME/Downloads"
+PDFID="$HOME/.local/bin/pdfid"
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+inotifywait -m -q -e close_write -e moved_to \
+  --includei '\.pdf$' --format '%f' "$DIR" |
+while IFS= read -r name; do
+  [ -s "$DIR/$name" ] || continue
+  # Symlink, da pdfid Zeichen wie [ ] als Wildcards deutet
+  ln -sf "$DIR/$name" "$tmp/scan.pdf"
+
+  if ! out=$("$PDFID" "$tmp/scan.pdf" 2>&1) || ! grep -q '/Page' <<<"$out"; then
+    notify-send -u critical -- "PDF nicht prüfbar: $name"
+    continue
+  fi
+
+  hits=$(awk '$1 ~ /^\/(JS|JavaScript|AA|OpenAction|Launch|EmbeddedFile|RichMedia|XFA|Encrypt|ObjStm)$/ && $2+0 > 0 {print $1": "$2}' <<<"$out")
+
+  if [ -n "$hits" ]; then
+    notify-send -u critical -- "PDF genauer ansehen: $name" "$hits"
+  else
+    notify-send -- "PDF ohne Auffälligkeiten: $name"
+  fi
+done

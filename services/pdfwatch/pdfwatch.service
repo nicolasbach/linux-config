@@ -1,0 +1,9 @@
+[Unit]
+Description=PDFs im Download-Ordner mit pdfid prüfen
+
+[Service]
+ExecStart=%h/.local/bin/pdfwatch
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
