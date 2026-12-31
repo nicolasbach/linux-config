@@ -3,6 +3,7 @@
 Used packages:
 ```
 alacritty                   # Terminal Emulator
+brightnessctl               # Brightness control
 dunst                       # Notification daemon
 hyprland                    # WM & Compositor
 hyprlock                    # Locks screen
@@ -17,5 +18,6 @@ pipewire-pulse              # Sound
 playerctl                   # Interacts with music player
 swaybg                      # Sets background image
 waybar                      # Customized status bar on top
-wofi                        # Run launcher
+wpctl                       # wireplumber 
+rofi                        # Run launcher
 ```
