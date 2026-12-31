@@ -3,10 +3,15 @@
 --- LSP Setup ---
 -----------------
 local cmp = require("cmp")
+local luasnip = require("luasnip")
+
+-- Load snippets from friendly snippets --
+require("luasnip.loaders.from_vscode").lazy_load()
+
 cmp.setup({
     snippet = {
         expand = function(args)
-            require("luasnip").lsp_expand(args.body)
+            luasnip.lsp_expand(args.body)
         end,
     },
     mapping = cmp.mapping.preset.insert({
@@ -14,7 +19,7 @@ cmp.setup({
         ["<C-f>"] = cmp.mapping.scroll_docs(4),
         ["<C-Space>"] = cmp.mapping.complete(),
         ["<C-e>"] = cmp.mapping.abort(),
-        ["<CR>"] = cmp.mapping.confirm({ select = true }),
+        ["<CR>"] = cmp.mapping.confirm({ select = false }),
         ["<TAB>"] = cmp.mapping.select_next_item(),
         ["<S-TAB>"] = cmp.mapping.select_prev_item(),
     }),
@@ -26,59 +31,38 @@ cmp.setup({
     })
 })
 
-local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
--- Rust Autocompletion --
-vim.lsp.config('rust_analyzer', {
-    capabilities = capabilities
+cmp.setup.cmdline({ "/", "?" }, {
+    mapping = cmp.mapping.preset.cmdline(),
+    sources = {
+        { name = "buffer" },
+    },
 })
 
--- Python Auto Completion --
-vim.lsp.config('pyright', {
-    capabilities = capabilities
+cmp.setup.cmdline(":", {
+    mapping = cmp.mapping.preset.cmdline(),
+    sources = cmp.config.sources({
+        { name = "path" },
+    }, {
+        { name = "cmdline" },
+    }),
 })
 
--- Html Auto Completion --
-vim.lsp.config('htmlls', {
-    cmd = { 'vscode-html-language-server', '--stdio' },
-    filetypes = {'html'},
+-- Configure language server --
+vim.lsp.config("*", {
+    capabilities = require("cmp_nvim_lsp").default_capabilities(),
 })
 
--- Json --
-vim.lsp.config('jsonls', {
-    cmd = { 'vscode-json-language-server', '--stdio' },
-    filetypes = {'json'},
-})
-
--- Yaml --
-vim.lsp.config('yamlls', {
-    cmd = { 'yaml-language-server', '--stdio' },
-    filetypes = {'yml', 'yaml'},
-})
-
--- Bash Autocompletion --
-vim.lsp.config('bashls', {
-    cmd = { 'bash-language-server', 'start' },
-    filetypes = { 'bash', 'sh' }
-})
 
 -- Lua Auto Completion --
-vim.lsp.config('lua_ls', {
-    capabilities = capabilities,
+vim.lsp.config("lua_ls", {
     settings = {
         Lua = {
             diagnostics = { globals = { "vim" }}
         }
     }
 })
-
-vim.lsp.enable('bashls')
-vim.lsp.enable('rust_analyzer')
-vim.lsp.enable('pyright')
-vim.lsp.enable('htmlls')
-vim.lsp.enable('jsonls')
-vim.lsp.enable('yamlls')
-vim.lsp.enable('lua_ls')
+vim.lsp.enable({ "rust_analyzer", "pyright", "html", "jsonls", "yamlls", "bashls", "lua_ls" })
 
 -- Necessary for error messages --
 vim.diagnostic.config({

@@ -26,7 +26,7 @@ require("lualine").setup({
         lualine_c = {"filename"},
         lualine_x = {"encoding", "filesize", "fileformat", "filetype"},
         lualine_y = {"lsp_status"},
-        lualine_z = {"progess", "location"},
+        lualine_z = {"progress", "location"},
     }
 })
 

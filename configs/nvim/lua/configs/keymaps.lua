@@ -22,7 +22,7 @@ vim.keymap.set("n", "<leader>sl", ":source ~/.local/state/nvim/sessions/sessions
 
 -- Special stuff
 vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]])
-vim.keymap.set("n", "<leader>yy", [["+yy"]])
+vim.keymap.set("n", "<leader>yy", [["+yy]])
 vim.keymap.set("n", "<leader>t", function()
     vim.cmd("botright split | resize 10 | terminal")
     vim.cmd("startinsert")
