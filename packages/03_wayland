@@ -1,6 +1,11 @@
 hyprland
 hyprlock
 hyprshot
+hyprpolkitagent
+hypridle
+brightnessctl
+xdg-desktop-portal-hyprland
 inotify-tools
+libnotify
 swaybg
 waybar

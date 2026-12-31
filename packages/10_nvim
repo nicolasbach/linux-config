@@ -5,3 +5,6 @@ pyright
 ripgrep
 rustup
 yaml-language-server
+vscode-css-languageserver
+vscode-html-languageserver
+vscode-json-languageserver
